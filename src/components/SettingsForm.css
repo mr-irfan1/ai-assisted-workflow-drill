@@ -1,0 +1,366 @@
+/* Settings form styling. Builds on the global design tokens defined in
+   index.css (--accent, --border, --text-h, --bg, --shadow, …) and adds a few
+   scoped tokens for validation and success states so the palette stays
+   consistent in both light and dark themes. */
+
+.settings {
+  --field-bg: #fff;
+  --danger: #b42318;
+  --danger-border: #f0a8a0;
+  --danger-bg: rgba(180, 35, 24, 0.06);
+  --success: #067647;
+  --success-border: #a6e6c4;
+  --success-bg: rgba(6, 118, 71, 0.07);
+
+  box-sizing: border-box;
+  width: 560px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-color-scheme: dark) {
+  .settings {
+    --field-bg: #1c1d25;
+    --danger: #ff9d94;
+    --danger-border: rgba(255, 118, 105, 0.5);
+    --danger-bg: rgba(255, 118, 105, 0.1);
+    --success: #6ee7b7;
+    --success-border: rgba(110, 231, 183, 0.45);
+    --success-bg: rgba(110, 231, 183, 0.1);
+  }
+}
+
+@media (max-width: 640px) {
+  .settings {
+    padding: 24px 20px;
+    border-radius: 12px;
+  }
+}
+
+/* ---- Header ---- */
+
+.settings__header {
+  margin-bottom: 28px;
+}
+
+.settings__title {
+  font-size: 32px;
+  letter-spacing: -0.8px;
+  margin: 0 0 6px;
+}
+
+@media (max-width: 640px) {
+  .settings__title {
+    font-size: 26px;
+  }
+}
+
+.settings__subtitle {
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* ---- Grouping ---- */
+
+.settings__group {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 24px 0 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-inline-size: 0; /* allow flex children to shrink on mobile */
+}
+
+.settings__legend {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text);
+}
+
+/* ---- Field ---- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.field__required {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.field__optional {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.field__control {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field__control::placeholder {
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.field__control:hover {
+  border-color: var(--accent-border);
+}
+
+.field__control:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.field__control--textarea {
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.5;
+}
+
+/* Invalid state: red border + focus ring, paired with an icon and text so
+   the state never relies on color alone. */
+.field--invalid .field__control {
+  border-color: var(--danger-border);
+}
+
+.field--invalid .field__control:focus-visible {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-bg);
+}
+
+.field__helper {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.field__error-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* ---- Password field with visibility toggle ---- */
+
+.password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input__control {
+  /* room for the toggle button */
+  padding-right: 44px;
+}
+
+.password-input__toggle {
+  position: absolute;
+  inset-inline-end: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.password-input__toggle:hover {
+  color: var(--text-h);
+  background: var(--accent-bg);
+}
+
+.password-input__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  color: var(--text-h);
+}
+
+/* ---- Success banner ---- */
+
+.settings__success {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: 10px;
+}
+
+.settings__success-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.settings__success-title {
+  font-weight: 600;
+  color: var(--success);
+}
+
+.settings__success-text {
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+/* ---- Actions ---- */
+
+.settings__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .settings__actions {
+    flex-direction: column-reverse;
+  }
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn--primary {
+  color: #fff;
+  background: var(--accent);
+}
+
+.btn--primary:not(:disabled):hover {
+  box-shadow: var(--shadow);
+  filter: brightness(1.05);
+}
+
+.btn--ghost {
+  color: var(--text-h);
+  background: transparent;
+  border-color: var(--border);
+}
+
+.btn--ghost:not(:disabled):hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+@media (max-width: 640px) {
+  .btn {
+    width: 100%;
+  }
+}
+
+.btn__spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: settings-spin 0.7s linear infinite;
+}
+
+@keyframes settings-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn__spinner {
+    animation-duration: 2s;
+  }
+}
+
+/* Visually hidden but available to assistive tech. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
